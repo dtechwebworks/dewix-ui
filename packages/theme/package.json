@@ -1,6 +1,6 @@
 {
   "name": "@dewix/theme",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Platform-independent theme definitions, scales, and utilities for DEWIX UI.",
   "license": "MIT",
   "publishConfig": {
@@ -50,5 +50,13 @@
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dtechwebworks/dewix-ui.git"
+  },
+  "homepage": "https://github.com/dtechwebworks/dewix-ui#readme",
+  "bugs": {
+    "url": "https://github.com/dtechwebworks/dewix-ui/issues"
   }
 }
