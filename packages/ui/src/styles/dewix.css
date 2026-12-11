@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+:root {
+  --dewix-color-primary: #000000;
+  --dewix-color-primary-foreground: #ffffff;
+  --dewix-color-secondary: #0f172b;
+  --dewix-color-secondary-foreground: #ffffff;
+  --dewix-color-accent: #0f172b;
+  --dewix-color-accent-foreground: #ffffff;
+  --dewix-color-background: #ffffff;
+  --dewix-color-surface: #f8fafc;
+  --dewix-color-text: #0f172b;
+  --dewix-color-text-muted: #475569;
+  --dewix-color-border: #e2e8f0;
+  --dewix-color-error: #dc2626;
+  --dewix-color-danger-foreground: #ffffff;
+  --dewix-color-warning: #d97706;
+  --dewix-color-success: #16a34a;
+  --dewix-color-info: #0284c7;
+
+  --dewix-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --dewix-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --dewix-font-size-xs: 12px;
+  --dewix-font-size-sm: 14px;
+  --dewix-font-size-md: 16px;
+  --dewix-font-size-lg: 18px;
+  --dewix-font-size-xl: 20px;
+  --dewix-font-size-2xl: 24px;
+  --dewix-font-weight-regular: 400;
+  --dewix-font-weight-medium: 500;
+  --dewix-font-weight-semibold: 600;
+  --dewix-font-weight-bold: 700;
+  --dewix-line-height-tight: 1.25;
+  --dewix-line-height-normal: 1.5;
+  --dewix-line-height-relaxed: 1.75;
+
+  --dewix-space-xs: 4px;
+  --dewix-space-sm: 8px;
+  --dewix-space-md: 16px;
+  --dewix-space-lg: 24px;
+  --dewix-space-xl: 32px;
+  --dewix-space-2xl: 48px;
+
+  --dewix-border-width-none: 0px;
+  --dewix-border-width-thin: 1px;
+  --dewix-border-width-medium: 2px;
+  --dewix-border-width-thick: 4px;
+
+  --dewix-radius-none: 0px;
+  --dewix-radius-sm: 4px;
+  --dewix-radius-md: 8px;
+  --dewix-radius-lg: 12px;
+  --dewix-radius-xl: 16px;
+  --dewix-radius-full: 9999px;
+
+  --dewix-shadow-none: none;
+  --dewix-shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --dewix-shadow-md: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --dewix-shadow-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+[data-dewix-theme="light"] {
+  --dewix-color-primary: #2563eb;
+  --dewix-color-primary-foreground: #ffffff;
+  --dewix-color-secondary: #475569;
+  --dewix-color-secondary-foreground: #ffffff;
+  --dewix-color-accent: #0ea5e9;
+  --dewix-color-accent-foreground: #ffffff;
+  --dewix-color-background: #ffffff;
+  --dewix-color-surface: #f8fafc;
+  --dewix-color-text: #0f172a;
+  --dewix-color-text-muted: #64748b;
+  --dewix-color-border: #e2e8f0;
+  --dewix-color-error: #dc2626;
+  --dewix-color-danger-foreground: #ffffff;
+  --dewix-color-warning: #d97706;
+  --dewix-color-success: #16a34a;
+  --dewix-color-info: #0284c7;
+}
+
+[data-dewix-theme="dark"],
+.dark {
+  --dewix-color-primary: #3b82f6;
+  --dewix-color-primary-foreground: #ffffff;
+  --dewix-color-secondary: #94a3b8;
+  --dewix-color-secondary-foreground: #0f172a;
+  --dewix-color-accent: #38bdf8;
+  --dewix-color-accent-foreground: #0f172a;
+  --dewix-color-background: #0f172a;
+  --dewix-color-surface: #1e293b;
+  --dewix-color-text: #f8fafc;
+  --dewix-color-text-muted: #94a3b8;
+  --dewix-color-border: #334155;
+  --dewix-color-error: #ef4444;
+  --dewix-color-danger-foreground: #ffffff;
+  --dewix-color-warning: #f59e0b;
+  --dewix-color-success: #22c55e;
+  --dewix-color-info: #38bdf8;
+
+  --dewix-shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.25);
+  --dewix-shadow-md: 0px 4px 6px -1px rgba(0, 0, 0, 0.35);
+  --dewix-shadow-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.45);
+}
+
+@theme {
+  --color-primary: var(--dewix-color-primary);
+  --color-primary-foreground: var(--dewix-color-primary-foreground);
+  --color-secondary: var(--dewix-color-secondary);
+  --color-secondary-foreground: var(--dewix-color-secondary-foreground);
+  --color-accent: var(--dewix-color-accent);
+  --color-accent-foreground: var(--dewix-color-accent-foreground);
+  --color-background: var(--dewix-color-background);
+  --color-surface: var(--dewix-color-surface);
+  --color-text: var(--dewix-color-text);
+  --color-text-muted: var(--dewix-color-text-muted);
+  --color-border: var(--dewix-color-border);
+  --color-danger: var(--dewix-color-error);
+  --color-danger-foreground: var(--dewix-color-danger-foreground);
+
+  --font-sans: var(--dewix-font-sans);
+  --font-mono: var(--dewix-font-mono);
+
+  --text-dewix-xs: var(--dewix-font-size-xs);
+  --text-dewix-sm: var(--dewix-font-size-sm);
+  --text-dewix-md: var(--dewix-font-size-md);
+  --text-dewix-lg: var(--dewix-font-size-lg);
+
+  --font-weight-medium: var(--dewix-font-weight-medium);
+  --font-weight-semibold: var(--dewix-font-weight-semibold);
+
+  --spacing-dewix-xs: var(--dewix-space-xs);
+  --spacing-dewix-sm: var(--dewix-space-sm);
+  --spacing-dewix-md: var(--dewix-space-md);
+  --spacing-dewix-lg: var(--dewix-space-lg);
+  --spacing-dewix-xl: var(--dewix-space-xl);
+
+  --radius-dewix-sm: var(--dewix-radius-sm);
+  --radius-dewix-md: var(--dewix-radius-md);
+  --radius-dewix-lg: var(--dewix-radius-lg);
+
+  --shadow-dewix-sm: var(--dewix-shadow-sm);
+  --shadow-dewix-md: var(--dewix-shadow-md);
+}
+
+@keyframes dewix-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes dewix-progress-stripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-progress-animated="true"],
+  [data-skeleton-animated="true"],
+  [data-spinner-animated="true"] {
+    animation: none !important;
+  }
+}
+
+@keyframes dewix-spinner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dewix-spinner-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes dewix-spinner-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dewix-spinner-bars {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dewix-spinner-pulse {
+  0%, 100% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+}
+
+@keyframes dewix-skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes dewix-skeleton-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

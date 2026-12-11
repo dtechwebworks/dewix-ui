@@ -1,0 +1,26 @@
+{
+  "name": "@dewix/playground",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dewix/theme": "workspace:*",
+    "@dewix/ui": "workspace:*",
+    "dewixjs": "^0.2.0",
+    "react": "^19.3.1",
+    "react-dewix": "^0.2.0",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}
