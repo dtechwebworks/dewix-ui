@@ -13,8 +13,8 @@ const twMerge = extendTailwindMerge({
         "dewix-2xl"
       ],
       text: ["dewix-xs", "dewix-sm", "dewix-md", "dewix-lg"],
-      radius: ["dewix-sm", "dewix-md", "dewix-lg"],
-      shadow: ["dewix-sm", "dewix-md"]
+      radius: ["dewix-none", "dewix-sm", "dewix-md", "dewix-lg", "dewix-xl", "dewix-full"],
+      shadow: ["dewix-none", "dewix-sm", "dewix-md", "dewix-lg", "dewix-xl"]
     }
   }
 });

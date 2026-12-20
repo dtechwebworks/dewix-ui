@@ -1,6 +1,6 @@
 {
   "name": "@dewix/theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Platform-independent theme definitions, scales, and utilities for DEWIX UI.",
   "license": "MIT",
   "publishConfig": {

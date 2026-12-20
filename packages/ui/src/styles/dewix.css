@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./consumer-utilities.css";
 
 :root {
   --dewix-color-primary: #000000;

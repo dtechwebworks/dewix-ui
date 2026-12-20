@@ -1,0 +1,45 @@
+/*
+ * DEWIX UI — Built-in consumer utility classes (Tailwind CSS v4 @source inline).
+ *
+ * Allows consumers to install only `@dewix/ui` and import `@dewix/ui/styles.css`
+ * without installing or configuring Tailwind CSS or PostCSS.
+ */
+
+/* Brand & neutral colors (background, text, border + hover/focus states) */
+@source inline("{hover:,}bg-{white,black,transparent,current}");
+@source inline("{hover:,}text-{white,black,transparent,current}");
+@source inline("{hover:,focus:,}border-{white,black,transparent,current}");
+
+@source inline("{hover:,}bg-{slate,gray,zinc,neutral,red,orange,amber,yellow,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,pink,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("{hover:,}text-{slate,gray,zinc,neutral,red,orange,amber,yellow,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,pink,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
+@source inline("{hover:,focus:,}border-{slate,gray,zinc,neutral,red,orange,amber,yellow,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,pink,rose}-{50,100,200,300,400,500,600,700,800,900,950}");
+
+/* Spacing (padding, margin, gap) */
+@source inline("{p,px,py,pt,pr,pb,pl,m,mx,my,mt,mr,mb,ml,gap,gap-x,gap-y}-{0,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10,12,14,16,20,24}");
+
+/* Border radius */
+@source inline("rounded{,-none,-sm,-md,-lg,-xl,-2xl,-3xl,-full}");
+
+/* Borders & shadows */
+@source inline("border{,-0,-2,-4}");
+@source inline("shadow{,-none,-sm,-md,-lg,-xl,-2xl}");
+
+/* Typography */
+@source inline("text-{xs,sm,base,lg,xl,2xl,3xl}");
+@source inline("font-{normal,medium,semibold,bold}");
+@source inline("text-{left,center,right}");
+@source inline("{uppercase,lowercase,capitalize,normal-case,underline,no-underline,truncate}");
+
+/* Layout & sizing */
+@source inline("{w,h}-{auto,fit,full}");
+@source inline("{min-w-0,max-w-full}");
+@source inline("{flex,inline-flex,grid,block,inline-block,hidden}");
+@source inline("flex-{row,col,wrap,nowrap,1}");
+@source inline("items-{start,center,end,stretch}");
+@source inline("justify-{start,center,end,between,around}");
+
+/* Opacity, cursor & transitions */
+@source inline("{hover:,}opacity-{0,25,50,75,80,90,100}");
+@source inline("cursor-{pointer,not-allowed,default}");
+@source inline("{transition,transition-all,transition-colors}");
+@source inline("duration-{150,200,300}");
