@@ -55,4 +55,4 @@ listThemes();           // ["dewix", "light", "dark", "midnight"]
 isDarkTheme(getTheme("dark")!); // true
 ```
 
-Registered names can be passed as `theme="midnight"` to any `@dewix/ui` component. Built-in themes (`dewix`, `light`, `dark`) cannot be unregistered.
+Registered names can be passed as `theme="midnight"` to any `@dewix/react` component. Built-in themes (`dewix`, `light`, `dark`) cannot be unregistered.

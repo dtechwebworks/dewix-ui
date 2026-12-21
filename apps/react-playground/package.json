@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@dewix/theme": "workspace:*",
-    "@dewix/ui": "workspace:*",
+    "@dewix/react": "workspace:*",
     "dewixjs": "^0.2.0",
     "react": "^19.3.1",
     "react-dewix": "^0.2.0",

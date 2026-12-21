@@ -1,6 +1,6 @@
 # DEWIX UI — Migration Guide: Single-Component & Data-Driven APIs
 
-`@dewix/ui` has standardized on single-component, configuration-driven APIs across the entire library. All compound subcomponents (such as `Dialog.Trigger`, `Tabs.List`, `Accordion.Item`, `Form.Field`, etc.) have been removed.
+`@dewix/react` has standardized on single-component, configuration-driven APIs across the entire library. All compound subcomponents (such as `Dialog.Trigger`, `Tabs.List`, `Accordion.Item`, `Form.Field`, etc.) have been removed.
 
 ## Summary of Removed Compound APIs
 

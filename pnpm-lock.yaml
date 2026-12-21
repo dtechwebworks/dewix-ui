@@ -10,12 +10,12 @@ importers:
 
   apps/react-playground:
     dependencies:
+      '@dewix/react':
+        specifier: workspace:*
+        version: link:../../packages/react
       '@dewix/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@dewix/ui':
-        specifier: workspace:*
-        version: link:../../packages/react
       dewixjs:
         specifier: ^0.2.0
         version: 0.2.0

@@ -1,30 +1,30 @@
-# @dewix/ui
+# @dewix/react
 
 React Web UI component library for the DEWIX design system. Works out of the box with the default `dewixTheme` and supports optional `DewixThemeScope` and `DewixProvider` integration.
 
 ## Installation
 
 ```bash
-npm install @dewix/ui
+npm install @dewix/react
 ```
 
 ### Peer Dependencies
 
-`@dewix/ui` requires React and React DOM `^18.0.0 || ^19.0.0` in your application:
+`@dewix/react` requires React and React DOM `^18.0.0 || ^19.0.0` in your application:
 
 ```bash
 npm install react react-dom
 ```
 
-Required DEWIX runtime dependencies (`@dewix/theme`, `dewixjs`, `react-dewix`, `@floating-ui/react`, `clsx`, `tailwind-merge`) are installed automatically with `@dewix/ui`.
+Required DEWIX runtime dependencies (`@dewix/theme`, `dewixjs`, `react-dewix`, `@floating-ui/react`, `clsx`, `tailwind-merge`) are installed automatically with `@dewix/react`.
 
 ## Quick Start
 
 Import the compiled stylesheet once at your application entry point:
 
 ```tsx
-import "@dewix/ui/styles.css";
-import { Button, Input, Select, Dialog } from "@dewix/ui";
+import "@dewix/react/styles.css";
+import { Button, Input, Select, Dialog } from "@dewix/react";
 
 export function App() {
   return (
@@ -42,7 +42,7 @@ Every component accepts a `theme` prop. Omit it to inherit the nearest scope (or
 
 ```tsx
 import { darkTheme } from "@dewix/theme";
-import { Button, Select } from "@dewix/ui";
+import { Button, Select } from "@dewix/react";
 
 <Button theme="dark">Dark button</Button>
 <Button theme={darkTheme}>Same, with a theme object</Button>
@@ -73,7 +73,7 @@ registerTheme(createTheme({ name: "midnight", mode: "dark", colors: { primary: "
 ### App-wide light / dark / system
 
 ```tsx
-import { ColorModeProvider, useColorMode, Button } from "@dewix/ui";
+import { ColorModeProvider, useColorMode, Button } from "@dewix/react";
 
 <ColorModeProvider defaultMode="system" storageKey="color-mode" syncDocument>
   <App />
@@ -97,5 +97,5 @@ Components support direct styling props (`color`, `background`, `borderColor`, `
 
 ## Exports
 
-- `@dewix/ui`: All components, `DewixThemeScope`, `ColorModeProvider`, `useColorMode`, `withTheme`, `ThemedPortal`, `usePrefersDark`, `toDewixThemeDefinition`, `themeToCssVariables`, `extractStyleProps`, `resolveStyleProps`, `cn`, and TypeScript types.
-- `@dewix/ui/styles.css`: Compiled DEWIX stylesheet.
+- `@dewix/react`: All components, `DewixThemeScope`, `ColorModeProvider`, `useColorMode`, `withTheme`, `ThemedPortal`, `usePrefersDark`, `toDewixThemeDefinition`, `themeToCssVariables`, `extractStyleProps`, `resolveStyleProps`, `cn`, and TypeScript types.
+- `@dewix/react/styles.css`: Compiled DEWIX stylesheet.

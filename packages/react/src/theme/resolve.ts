@@ -48,7 +48,7 @@ export function resolveThemeInput(
   const found = getTheme(name);
   if (!found) {
     if (typeof console !== "undefined") {
-      console.warn(`[@dewix/ui] Unknown theme "${input}". Falling back to "dewix". Register it with registerTheme().`);
+      console.warn(`[@dewix/react] Unknown theme "${input}". Falling back to "dewix". Register it with registerTheme().`);
     }
     return dewixTheme;
   }

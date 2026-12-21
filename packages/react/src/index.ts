@@ -1,5 +1,5 @@
 /**
- * @dewix/ui — React Web UI library architecture.
+ * @dewix/react — React Web UI library architecture.
  */
 
 export * from "./theme/index.js";
