@@ -1,4 +1,6 @@
-export { Navbar } from "./Navbar.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Navbar as NavbarBase } from "./Navbar.js";
+export const Navbar = withTheme(NavbarBase, "Navbar");
 export type {
   NavbarActionItem,
   NavbarActions,

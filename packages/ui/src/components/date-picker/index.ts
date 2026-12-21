@@ -1,4 +1,6 @@
-export { DatePicker } from "./DatePicker.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { DatePicker as DatePickerBase } from "./DatePicker.js";
+export const DatePicker = withTheme(DatePickerBase, "DatePicker");
 export type {
   DatePickerAlign,
   DatePickerBaseProps,

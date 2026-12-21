@@ -3,13 +3,12 @@ import {
   autoUpdate,
   flip,
   FloatingFocusManager,
-  FloatingPortal,
   offset as floatingOffset,
   shift,
   useDismiss,
   useFloating,
   useInteractions,
-  type Placement,
+  type Placement
 } from "@floating-ui/react";
 import {
   forwardRef,
@@ -72,6 +71,7 @@ import type {
   DatePickerProps,
   DateRange,
 } from "./DatePicker.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const PORTAL_THEME_VARS = [
   "--dewix-color-background",
@@ -1324,7 +1324,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
             </div>
 
             {isOpen && (
-              <FloatingPortal>
+              <ThemedPortal>
                 <FloatingFocusManager
                   context={context}
                   modal={false}
@@ -1342,7 +1342,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
                     {renderCalendarBody()}
                   </div>
                 </FloatingFocusManager>
-              </FloatingPortal>
+              </ThemedPortal>
             )}
           </>
         )}

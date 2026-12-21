@@ -1,4 +1,6 @@
-export { DataTable } from "./DataTable.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { DataTable as DataTableBase } from "./DataTable.js";
+export const DataTable = withTheme(DataTableBase, "DataTable");
 export type {
   DataTableAlign,
   DataTableCellContext,

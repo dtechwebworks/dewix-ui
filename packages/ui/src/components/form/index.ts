@@ -1,4 +1,6 @@
-export { Form } from "./Form.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Form as FormBase } from "./Form.js";
+export const Form = withTheme(FormBase, "Form");
 export { useFormContext } from "./Form.context.js";
 export type {
   FieldRules,

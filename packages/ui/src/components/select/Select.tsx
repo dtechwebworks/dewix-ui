@@ -2,7 +2,6 @@ import {
   autoPlacement,
   autoUpdate,
   flip,
-  FloatingPortal,
   offset,
   shift,
   size as floatingSize,
@@ -70,6 +69,7 @@ import {
   type SelectRef,
   type SingleSelectProps
 } from "./Select.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const PORTAL_THEME_VARS = [
   "--dewix-color-background",
@@ -991,7 +991,7 @@ function CustomSelect({
         )}
 
         {isOpen && (
-          <FloatingPortal>
+          <ThemedPortal>
             <div
               ref={refs.setFloating}
               data-placement={actualPlacement}
@@ -1049,7 +1049,7 @@ function CustomSelect({
                 )}
               </div>
             </div>
-          </FloatingPortal>
+          </ThemedPortal>
         )}
       </div>
 

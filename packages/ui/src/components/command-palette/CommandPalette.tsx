@@ -1,7 +1,6 @@
 import {
   FloatingFocusManager,
   FloatingOverlay,
-  FloatingPortal,
   useDismiss,
   useFloating,
   useInteractions,
@@ -41,6 +40,7 @@ import type {
   CommandPaletteItem,
   CommandPaletteProps
 } from "./CommandPalette.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const PALETTE_THEME_VARS = [
   "--dewix-color-background",
@@ -632,7 +632,7 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
           : null;
 
     return (
-      <FloatingPortal>
+      <ThemedPortal>
         <FloatingOverlay
           lockScroll
           style={portalThemeVars}
@@ -861,7 +861,7 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
             </div>
           </FloatingFocusManager>
         </FloatingOverlay>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -67,6 +68,8 @@ export interface FileUploadProps
       "color" | "onChange" | "defaultValue" | "title"
     >,
     FileUploadStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Controlled selected files (always File[]) */
   value?: File[];
   /** Alias for `value` */

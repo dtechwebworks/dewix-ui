@@ -1,4 +1,6 @@
-export { MenuBar } from "./MenuBar.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { MenuBar as MenuBarBase } from "./MenuBar.js";
+export const MenuBar = withTheme(MenuBarBase, "MenuBar");
 export type {
   MenuBarActionItemConfig,
   MenuBarCheckboxItemConfig,

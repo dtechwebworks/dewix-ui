@@ -2,7 +2,6 @@ import {
   FloatingFocusManager,
   FloatingNode,
   FloatingOverlay,
-  FloatingPortal,
   FloatingTree,
   useClick,
   useDismiss,
@@ -74,6 +73,7 @@ import type {
   DrawerTitleProps,
   DrawerTriggerProps
 } from "./Drawer.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 type DrawerPhase = "unmounted" | "entering" | "entered" | "exiting";
 
@@ -405,7 +405,7 @@ const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
       : DRAWER_VERTICAL_SIZE_CLASSES[size];
 
     return (
-      <FloatingPortal root={portalContainer}>
+      <ThemedPortal root={portalContainer}>
         <FloatingOverlay
           lockScroll={modal}
           data-state={phase}
@@ -485,7 +485,7 @@ const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
             </div>
           </FloatingFocusManager>
         </FloatingOverlay>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { InputHTMLAttributes } from "react";
 import type { FieldStyleProps } from "../../styles/styling.types.js";
 
@@ -39,6 +40,8 @@ export interface InputProps
       "size" | "type" | "color" | "width" | "height"
     >,
     FieldStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Supported HTML input type. Defaults to `"text"`. */
   type?: InputType;
   /** Size scale of the input. Defaults to `"md"`. */

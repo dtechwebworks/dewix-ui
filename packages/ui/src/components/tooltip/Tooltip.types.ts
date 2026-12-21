@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import type { FloatingSurfaceStyleProps } from "../../styles/styling.types.js";
 
@@ -13,6 +14,8 @@ export type TooltipSize = "sm" | "md" | "lg";
 
 export interface TooltipProps
   extends Omit<FloatingSurfaceStyleProps, "maxWidth"> {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Trigger element that receives reference and ARIA props. */
   children: ReactElement;
   /** Content rendered inside the tooltip. */

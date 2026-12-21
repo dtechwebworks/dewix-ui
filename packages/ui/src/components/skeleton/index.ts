@@ -1,5 +1,8 @@
-export { Skeleton } from "./Skeleton.js";
-export { SkeletonGroup } from "./SkeletonGroup.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Skeleton as SkeletonBase } from "./Skeleton.js";
+import { SkeletonGroup as SkeletonGroupBase } from "./SkeletonGroup.js";
+export const Skeleton = withTheme(SkeletonBase, "Skeleton");
+export const SkeletonGroup = withTheme(SkeletonGroupBase, "SkeletonGroup");
 export {
   ArticleSkeleton,
   CardSkeleton,

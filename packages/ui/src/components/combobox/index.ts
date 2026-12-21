@@ -1,4 +1,6 @@
-export { Combobox } from "./Combobox.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Combobox as ComboboxBase } from "./Combobox.js";
+export const Combobox = withTheme(ComboboxBase, "Combobox");
 export type {
   ComboboxAlign,
   ComboboxBaseProps,

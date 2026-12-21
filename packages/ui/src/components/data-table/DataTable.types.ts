@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   CSSProperties,
   HTMLAttributes,
@@ -80,6 +81,8 @@ export interface DataTableColumn<TData = Record<string, unknown>> {
 export interface DataTableProps<TData = Record<string, unknown>>
   extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "title">,
     DataTableStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Row data array (never mutated). */
   data: TData[];
   /** Strongly-typed column definitions. */

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { ProgressStyleProps } from "../../styles/styling.types.js";
 
@@ -17,6 +18,8 @@ export type SpinnerLabelPosition = "top" | "bottom" | "left" | "right";
 export interface SpinnerProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color">,
     ProgressStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Spinner animation variant. Defaults to `"circular"`. */
   variant?: SpinnerVariant;
   /** Size preset (`xs | sm | md | lg | xl`) or custom CSS/numeric dimension. Defaults to `"md"`. */
@@ -42,6 +45,8 @@ export interface SpinnerProps
 export interface SpinnerOverlayProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color">,
     ProgressStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Whether the overlay is visible. Defaults to `true`. */
   open?: boolean;
   /** Custom spinner or loading content (defaults to `<Spinner />`). */

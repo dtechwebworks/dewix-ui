@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   ComponentPropsWithoutRef,
   CSSProperties,
@@ -89,6 +90,8 @@ export interface FormProps<TValues extends FormValues = FormValues>
       "onSubmit" | "onChange" | "onReset" | "color"
     >,
     FormStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Initial values for uncontrolled form */
   initialValues?: TValues;
   /** Default values alias for initialValues */

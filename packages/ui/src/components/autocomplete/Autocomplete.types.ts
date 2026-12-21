@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -43,6 +44,8 @@ export interface AutocompleteProps
       "color" | "onChange" | "defaultValue"
     >,
     AutocompleteStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Available suggestions (strings or structured items) */
   suggestions: AutocompleteSuggestion[];
   /** Optional recent suggestions shown when input is empty */

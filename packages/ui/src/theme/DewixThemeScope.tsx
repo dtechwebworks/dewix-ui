@@ -1,8 +1,6 @@
-import { darkTheme, dewixTheme, lightTheme, type ThemeMode } from "@dewix/theme";
+import { dewixTheme } from "@dewix/theme";
 import type { ThemeManager } from "dewixjs";
 import {
-  createContext,
-  useContext,
   useMemo,
   type CSSProperties,
   type HTMLAttributes,
@@ -13,15 +11,15 @@ import {
   themeToCssVariables,
   type DewixThemeSource
 } from "../styles/css-variables.js";
-import { cn } from "../utils/cn.js";
-
-const DewixThemeScopeContext = createContext<DewixThemeSource | null>(null);
+import { DewixScopeContext, type DewixScopeValue } from "./scope-context.js";
+import { resolveThemeInput, usePrefersDark, type ThemeInput } from "./resolve.js";
 
 export interface DewixThemeScopeProps extends HTMLAttributes<HTMLDivElement> {
-  /** Explicit `@dewix/theme`, `dewixjs` `ThemeDefinition`, or `ThemeSnapshot` override for this scope. Takes highest precedence. */
-  theme?: DewixThemeSource;
-  /** Convenience theme mode selector (`"light"` or `"dark"`). Takes precedence over inherited themes and defaults. */
-  mode?: ThemeMode;
+  /**
+   * Theme for this scope: a theme object, a registered theme name (`"light"`, `"dark"`,
+   * `"dewix"`, custom names from `registerTheme`), or `"system"` to follow the OS.
+   */
+  theme?: ThemeInput;
   /** Explicit `dewixjs` `ThemeManager` instance (reuses `react-dewix` `useTheme(manager)`). */
   manager?: ThemeManager;
   children: ReactNode;
@@ -34,7 +32,6 @@ interface ResolvedThemeScopeProps extends HTMLAttributes<HTMLDivElement> {
 
 function ScopedThemeContainer({
   resolvedTheme,
-  className,
   style,
   children,
   ...rest
@@ -44,78 +41,80 @@ function ScopedThemeContainer({
     [resolvedTheme]
   );
 
+  const scope = useMemo<DewixScopeValue>(
+    () => ({
+      name: resolvedTheme.name,
+      mode: resolvedTheme.mode,
+      cssVars
+    }),
+    [resolvedTheme.name, resolvedTheme.mode, cssVars]
+  );
+
   return (
-    <DewixThemeScopeContext.Provider value={resolvedTheme}>
+    <DewixScopeContext.Provider value={scope}>
       <div
         data-dewix-theme={resolvedTheme.name}
         data-dewix-mode={resolvedTheme.mode}
-        className={cn(resolvedTheme.mode === "dark" && "dark", className)}
         style={{ ...cssVars, ...style }}
         {...rest}
       >
         {children}
       </div>
-    </DewixThemeScopeContext.Provider>
+    </DewixScopeContext.Provider>
+  );
+}
+
+function InputThemeScope({
+  theme,
+  ...rest
+}: Omit<DewixThemeScopeProps, "manager"> & { theme: ThemeInput }) {
+  const prefersDark = usePrefersDark(theme === "system");
+  return (
+    <ScopedThemeContainer
+      resolvedTheme={resolveThemeInput(theme, prefersDark)}
+      {...rest}
+    />
   );
 }
 
 function ManagedThemeScope({
   manager,
   ...rest
-}: Omit<DewixThemeScopeProps, "theme" | "mode">) {
+}: Omit<DewixThemeScopeProps, "theme">) {
   const { theme } = useTheme(manager);
   return <ScopedThemeContainer resolvedTheme={theme} {...rest} />;
 }
 
 function OptionalProviderThemeScope(
-  props: Omit<DewixThemeScopeProps, "theme" | "mode" | "manager">
+  props: Omit<DewixThemeScopeProps, "theme" | "manager">
 ) {
-  const parentScopeTheme = useContext(DewixThemeScopeContext);
   try {
     const { theme } = useTheme();
     return <ScopedThemeContainer resolvedTheme={theme} {...props} />;
   } catch {
-    return (
-      <ScopedThemeContainer
-        resolvedTheme={parentScopeTheme ?? dewixTheme}
-        {...props}
-      />
-    );
+    return <ScopedThemeContainer resolvedTheme={dewixTheme} {...props} />;
   }
 }
 
 /**
  * Applies DEWIX semantic `--dewix-*` CSS custom properties to a scoped container.
  *
- * Precedence:
- * 1. Explicit `theme` prop (`DewixThemeSource`).
- * 2. Explicit `mode` prop (`"light"` → `lightTheme`, `"dark"` → `darkTheme`).
- * 3. Explicit `manager` prop (`react-dewix` `useTheme(manager)`).
- * 4. Nearest `DewixProvider` theme (when mounted).
- * 5. Nearest parent `DewixThemeScope` theme (nested scopes).
- * 6. Default `dewixTheme`.
+ * - With `theme`: uses the supplied theme directly without requiring a `DewixProvider`.
+ * - With `manager`: subscribes to that `ThemeManager` via `react-dewix` `useTheme(manager)`.
+ * - Without `theme` or `manager`: subscribes to the nearest `DewixProvider` via `useTheme()`,
+ *   or falls back to `dewixTheme` if no `DewixProvider` is mounted.
  */
 export function DewixThemeScope({
   theme,
-  mode,
   manager,
   children,
   ...rest
 }: DewixThemeScopeProps) {
   if (theme !== undefined) {
     return (
-      <ScopedThemeContainer resolvedTheme={theme} {...rest}>
+      <InputThemeScope theme={theme} {...rest}>
         {children}
-      </ScopedThemeContainer>
-    );
-  }
-
-  if (mode !== undefined) {
-    const modeTheme = mode === "dark" ? darkTheme : lightTheme;
-    return (
-      <ScopedThemeContainer resolvedTheme={modeTheme} {...rest}>
-        {children}
-      </ScopedThemeContainer>
+      </InputThemeScope>
     );
   }
 

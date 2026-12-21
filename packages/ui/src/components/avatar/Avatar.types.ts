@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
 import type { AvatarStyleProps } from "../../styles/styling.types.js";
 
@@ -19,6 +20,8 @@ export type AvatarRef = HTMLSpanElement | HTMLButtonElement;
 export interface AvatarProps
   extends Omit<HTMLAttributes<HTMLElement>, "onClick" | "color">,
     AvatarStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Image URL. */
   src?: string;
   /** Accessible image description. Defaults to `name` when omitted. */

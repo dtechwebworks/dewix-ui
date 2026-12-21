@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, MouseEvent, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 import type { DropdownMenuItemConfig } from "../dropdown-menu/DropdownMenu.types.js";
@@ -78,6 +79,8 @@ export interface SidebarProfileConfig {
 export interface SidebarProps
   extends Omit<HTMLAttributes<HTMLElement>, "color">,
     SidebarStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Data-driven navigation items */
   items?: SidebarItem[];
   /** Controlled active item id/key/href/label */

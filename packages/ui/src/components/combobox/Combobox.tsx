@@ -2,14 +2,13 @@ import {
   autoPlacement,
   autoUpdate,
   flip,
-  FloatingPortal,
   offset as floatingOffset,
   shift,
   size as floatingSize,
   useDismiss,
   useFloating,
   useInteractions,
-  type Placement,
+  type Placement
 } from "@floating-ui/react";
 import {
   forwardRef,
@@ -51,6 +50,7 @@ import type {
   ComboboxPlacement,
   ComboboxProps,
 } from "./Combobox.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const PORTAL_THEME_VARS = [
   "--dewix-color-background",
@@ -801,7 +801,7 @@ function ComboboxInner<TValue extends string = string>(
       </div>
 
       {isOpen && (
-        <FloatingPortal>
+        <ThemedPortal>
           <div
             ref={refs.setFloating}
             id={listboxId}
@@ -925,7 +925,7 @@ function ComboboxInner<TValue extends string = string>(
               </>
             )}
           </div>
-        </FloatingPortal>
+        </ThemedPortal>
       )}
 
       {name &&

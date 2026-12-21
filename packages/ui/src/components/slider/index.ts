@@ -1,4 +1,6 @@
-export { Slider } from "./Slider.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Slider as SliderBase } from "./Slider.js";
+export const Slider = withTheme(SliderBase, "Slider");
 export type {
   RangeSliderProps,
   SingleSliderProps,

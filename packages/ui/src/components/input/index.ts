@@ -1,4 +1,6 @@
-export { Input } from "./Input.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Input as InputBase } from "./Input.js";
+export const Input = withTheme(InputBase, "Input");
 export { validateInputValue } from "./Input.validation.js";
 export type {
   InputProps,

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { SkeletonStyleProps } from "../../styles/styling.types.js";
 
@@ -13,6 +14,8 @@ export type SkeletonAnimation = "pulse" | "wave" | "none";
 export interface SkeletonProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color">,
     SkeletonStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Placeholder geometry variant. Defaults to `"text"`. */
   variant?: SkeletonVariant;
   /** Animation mode. Defaults to `"pulse"`. */
@@ -30,6 +33,8 @@ export interface SkeletonProps
 }
 
 export interface SkeletonGroupProps extends HTMLAttributes<HTMLDivElement> {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   children?: ReactNode;
   /** Optional group-level accessible loading label (sets `role="status"` and `aria-label`). */
   label?: string;

@@ -3,13 +3,12 @@ import {
   autoUpdate,
   flip,
   FloatingFocusManager,
-  FloatingPortal,
   offset as floatingOffset,
   shift,
   useDismiss,
   useFloating,
   useInteractions,
-  type Placement,
+  type Placement
 } from "@floating-ui/react";
 import {
   forwardRef,
@@ -64,6 +63,7 @@ import type {
   TimePickerPlacement,
   TimePickerProps,
 } from "./TimePicker.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 type DialView = "hours" | "minutes" | "seconds";
 
@@ -1024,7 +1024,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
             </div>
 
             {isOpen && (
-              <FloatingPortal>
+              <ThemedPortal>
                 <FloatingFocusManager context={context} modal={false}>
                   <div
                     ref={refs.setFloating}
@@ -1037,7 +1037,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
                     {renderPickerPanel()}
                   </div>
                 </FloatingFocusManager>
-              </FloatingPortal>
+              </ThemedPortal>
             )}
           </>
         )}

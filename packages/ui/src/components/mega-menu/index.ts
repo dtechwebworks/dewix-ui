@@ -1,4 +1,6 @@
-export { MegaMenu } from "./MegaMenu.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { MegaMenu as MegaMenuBase } from "./MegaMenu.js";
+export const MegaMenu = withTheme(MegaMenuBase, "MegaMenu");
 export type {
   MegaMenuAlign,
   MegaMenuCategory,

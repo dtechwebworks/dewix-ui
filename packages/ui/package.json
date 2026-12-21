@@ -1,7 +1,7 @@
 {
   "name": "@dewix/ui",
-  "version": "0.1.2",
-  "description": "React Web UI component library for DEWIX, powered by @dewix/theme, dewixjs, and react-dewix.",
+  "version": "0.2.0",
+  "description": "React UI component library for DEWIX with a theme prop on every component, light/dark/system modes, and Tailwind-powered styles.",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -33,13 +33,16 @@
     "LICENSE"
   ],
   "keywords": [
-    "react",
-    "ui",
     "components",
+    "dark-mode",
     "design-system",
     "dewix",
+    "react",
     "tailwindcss",
-    "typescript"
+    "theme",
+    "theming",
+    "typescript",
+    "ui"
   ],
   "author": "Dtech Webworks",
   "engines": {
@@ -50,10 +53,11 @@
     "build": "tsup && pnpm run build:css",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build",
+    "prepack": "pnpm run build"
   },
   "dependencies": {
-    "@dewix/theme": "workspace:*",
+    "@dewix/theme": "workspace:^",
     "@floating-ui/react": "^0.27.20",
     "clsx": "^2.1.1",
     "dewixjs": "^0.2.0",
@@ -68,6 +72,7 @@
     "@tailwindcss/cli": "^4.2.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.0.1",

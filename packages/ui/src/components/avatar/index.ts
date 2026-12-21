@@ -1,5 +1,9 @@
-export { Avatar, getAvatarInitials } from "./Avatar.js";
-export { AvatarGroup } from "./AvatarGroup.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Avatar as AvatarBase } from "./Avatar.js";
+import { AvatarGroup as AvatarGroupBase } from "./AvatarGroup.js";
+export { getAvatarInitials } from "./Avatar.js";
+export const Avatar = withTheme(AvatarBase, "Avatar");
+export const AvatarGroup = withTheme(AvatarGroupBase, "AvatarGroup");
 export type {
   AvatarColorScheme,
   AvatarProps,

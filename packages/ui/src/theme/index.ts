@@ -1,3 +1,12 @@
 export { toDewixThemeDefinition } from "./adapter.js";
 export { DewixThemeScope } from "./DewixThemeScope.js";
 export type { DewixThemeScopeProps } from "./DewixThemeScope.js";
+export { ThemedPortal } from "./ThemedPortal.js";
+export { useDewixScope } from "./scope-context.js";
+export type { DewixScopeValue } from "./scope-context.js";
+export { withTheme } from "./withTheme.js";
+export type { ThemeProp } from "./withTheme.js";
+export { resolveThemeInput, usePrefersDark } from "./resolve.js";
+export type { ThemeInput } from "./resolve.js";
+export { ColorModeProvider, useColorMode } from "./ColorMode.js";
+export type { ColorMode, ColorModeContextValue, ColorModeProviderProps } from "./ColorMode.js";

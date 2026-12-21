@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   CSSProperties,
   HTMLAttributes,
@@ -32,6 +33,8 @@ export interface DrawerProps
     ModalContainerStyleProps,
     "width" | "height" | "maxWidth" | "maxHeight"
   > {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Controlled open visibility. */
   open?: boolean;
   /** Uncontrolled initial open visibility. */

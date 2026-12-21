@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   ButtonHTMLAttributes,
   CSSProperties,
@@ -45,6 +46,8 @@ export interface TabItem {
 }
 
 export interface TabsProps extends DisclosureStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Custom CSS border radius applied to the root Tabs container. */
   radius?: CSSProperties["borderRadius"];
   /** Controlled active tab value. */

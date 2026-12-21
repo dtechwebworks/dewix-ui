@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -36,6 +37,8 @@ export interface RatingProps
       "color" | "onChange" | "defaultValue"
     >,
     RatingStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Controlled rating value */
   value?: number;
   /** Uncontrolled initial rating value (default: 0) */

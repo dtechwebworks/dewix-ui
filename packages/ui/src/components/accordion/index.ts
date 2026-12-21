@@ -1,4 +1,6 @@
-export { Accordion } from "./Accordion.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Accordion as AccordionBase } from "./Accordion.js";
+export const Accordion = withTheme(AccordionBase, "Accordion");
 export type {
   AccordionBaseProps,
   AccordionItemConfig,

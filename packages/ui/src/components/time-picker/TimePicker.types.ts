@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -32,6 +33,8 @@ export interface TimePickerProps
       "color" | "onChange" | "defaultValue"
     >,
     TimePickerStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Controlled normalized time string ("HH:mm" or "HH:mm:ss") */
   value?: string | null;
   /** Uncontrolled initial time string */

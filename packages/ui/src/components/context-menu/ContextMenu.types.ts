@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   CSSProperties,
   ReactNode,
@@ -141,6 +142,8 @@ export type ContextMenuItemConfig =
   | ContextMenuSubmenuConfig;
 
 export interface ContextMenuProps extends ContextMenuStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Target element(s) that trigger the context menu. */
   children: ReactNode;
   /** Data-driven menu items. This is the sole API for defining menu entries. */

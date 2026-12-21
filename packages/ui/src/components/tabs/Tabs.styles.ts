@@ -95,7 +95,7 @@ export const TABS_BADGE_CLASSES =
   "inline-flex items-center justify-center rounded-full bg-surface px-1.5 py-0.5 text-dewix-xs font-medium text-text-muted border border-[length:var(--dewix-border-width-thin)] border-border";
 
 export const TABS_CLOSE_BUTTON_CLASSES =
-  "ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-current opacity-60 hover:opacity-100 hover:bg-black/10 transition-opacity";
+  "ml-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-current opacity-60 hover:opacity-100 hover:bg-[color:var(--dewix-color-surface-hover,rgba(0,0,0,0.1))] transition-opacity";
 
 export const TABS_INDICATOR_CLASSES =
   "pointer-events-none absolute bg-primary transition-all duration-200 ease-out motion-reduce:transition-none";

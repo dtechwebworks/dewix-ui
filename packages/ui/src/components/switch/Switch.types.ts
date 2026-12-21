@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from "react";
 import type { SelectionControlStyleProps } from "../../styles/styling.types.js";
 
@@ -15,6 +16,8 @@ export interface SwitchProps
       "type" | "size" | "onChange" | "children" | "color" | "width" | "height"
     >,
     SelectionControlStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Visual style variant. Defaults to `"solid"`. */
   variant?: SwitchVariant;
   /** Size scale for track, thumb, spacing, and icons. Defaults to `"md"`. */

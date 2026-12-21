@@ -1,4 +1,6 @@
-export { Stepper } from "./Stepper.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Stepper as StepperBase } from "./Stepper.js";
+export const Stepper = withTheme(StepperBase, "Stepper");
 export type {
   StepperOrientation,
   StepperProps,

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactElement, ReactNode } from "react";
 import type { FloatingSurfaceStyleProps } from "../../styles/styling.types.js";
 
@@ -13,6 +14,8 @@ export type PopoverSize = "sm" | "md" | "lg";
 
 export interface PopoverProps
   extends Omit<FloatingSurfaceStyleProps, "maxWidth"> {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Compound composition (`Popover.Trigger` and `Popover.Content`). */
   children?: ReactNode;
   /** Simple API trigger element. */

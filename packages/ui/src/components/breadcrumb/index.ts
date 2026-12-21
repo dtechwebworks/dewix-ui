@@ -1,4 +1,6 @@
-export { Breadcrumb } from "./Breadcrumb.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Breadcrumb as BreadcrumbBase } from "./Breadcrumb.js";
+export const Breadcrumb = withTheme(BreadcrumbBase, "Breadcrumb");
 export type {
   BreadcrumbItemData,
   BreadcrumbProps,

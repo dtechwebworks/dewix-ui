@@ -3,13 +3,12 @@ import {
   autoUpdate,
   flip,
   FloatingFocusManager,
-  FloatingPortal,
   offset as floatingOffset,
   shift,
   useDismiss,
   useFloating,
   useInteractions,
-  type Placement,
+  type Placement
 } from "@floating-ui/react";
 import {
   forwardRef,
@@ -53,6 +52,7 @@ import type {
   ColorPickerPlacement,
   ColorPickerProps,
 } from "./ColorPicker.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const DEFAULT_COLOR = "#2563eb";
 
@@ -605,7 +605,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         </div>
 
         {isOpen && (
-          <FloatingPortal>
+          <ThemedPortal>
             <FloatingFocusManager context={context} modal={false}>
               <div
                 ref={refs.setFloating}
@@ -791,7 +791,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 )}
               </div>
             </FloatingFocusManager>
-          </FloatingPortal>
+          </ThemedPortal>
         )}
 
         {name && <input type="hidden" name={name} value={currentValue} />}

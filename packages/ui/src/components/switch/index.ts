@@ -1,4 +1,6 @@
-export { Switch } from "./Switch.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Switch as SwitchBase } from "./Switch.js";
+export const Switch = withTheme(SwitchBase, "Switch");
 export type {
   SwitchColorScheme,
   SwitchLabelPlacement,

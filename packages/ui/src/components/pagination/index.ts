@@ -1,4 +1,6 @@
-export { Pagination } from "./Pagination.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Pagination as PaginationBase } from "./Pagination.js";
+export const Pagination = withTheme(PaginationBase, "Pagination");
 export type {
   PaginationInfoDetails,
   PaginationInfoPosition,

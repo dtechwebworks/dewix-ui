@@ -4,7 +4,6 @@ import {
   FloatingFocusManager,
   FloatingList,
   FloatingNode,
-  FloatingPortal,
   FloatingTree,
   offset as offsetMiddleware,
   safePolygon,
@@ -86,6 +85,7 @@ import type {
   DropdownMenuVariant,
   DropdownMenuWidth
 } from "./DropdownMenu.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const DROPDOWN_MENU_THEME_VARS = [
   "--dewix-color-background",
@@ -263,7 +263,7 @@ const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>
     const customWidth = resolveCssWidth(width);
 
     return (
-      <FloatingPortal root={portalContainer}>
+      <ThemedPortal root={portalContainer}>
         <FloatingFocusManager
           context={context}
           modal={false}
@@ -299,7 +299,7 @@ const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>
             </FloatingList>
           </div>
         </FloatingFocusManager>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );
@@ -964,7 +964,7 @@ const DropdownMenuSubContent = forwardRef<
   }
 
   return (
-    <FloatingPortal root={portalContainer}>
+    <ThemedPortal root={portalContainer}>
       <FloatingFocusManager
         context={context}
         modal={false}
@@ -996,7 +996,7 @@ const DropdownMenuSubContent = forwardRef<
           </FloatingList>
         </div>
       </FloatingFocusManager>
-    </FloatingPortal>
+    </ThemedPortal>
   );
 });
 DropdownMenuSubContent.displayName = "DropdownMenu.SubContent";

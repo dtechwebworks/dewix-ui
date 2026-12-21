@@ -41,3 +41,18 @@ const darkBrand = extendTheme(darkTheme, {
 - **Helpers**: `createTheme`, `extendTheme`
 - **Token scales**: `dewixColors`, `lightColors`, `darkColors`, `defaultTypography`, `defaultSpacing`, `defaultRadius`, `defaultBorders`, `lightShadows`, `darkShadows`, `defaultBreakpoints`, `defaultZIndex`
 - **Types**: `Theme`, `ThemeOverrides`, `ThemeMode`, `ThemeColors`, `ThemeTypography`, `ThemeSpacing`, `ThemeRadius`, `ThemeBorders`, `ThemeShadows`, `ThemeBreakpoints`, `ThemeZIndex`
+
+
+## Theme registry
+
+```ts
+import { createTheme, registerTheme, getTheme, listThemes, isDarkTheme,
+         createDarkTheme, createLightTheme, oppositeMode } from "@dewix/theme";
+
+registerTheme(createTheme({ name: "midnight", mode: "dark" }));
+getTheme("midnight");   // Theme | undefined
+listThemes();           // ["dewix", "light", "dark", "midnight"]
+isDarkTheme(getTheme("dark")!); // true
+```
+
+Registered names can be passed as `theme="midnight"` to any `@dewix/ui` component. Built-in themes (`dewix`, `light`, `dark`) cannot be unregistered.

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { ButtonHTMLAttributes } from "react";
 import type { ButtonStyleProps } from "../../styles/styling.types.js";
 
@@ -13,6 +14,8 @@ export type ButtonSize = "sm" | "md" | "lg";
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color">,
     ButtonStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Visual style variant of the button. Defaults to `"primary"`. */
   variant?: ButtonVariant;
   /** Size scale of the button. Defaults to `"md"`. */

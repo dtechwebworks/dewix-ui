@@ -1,4 +1,6 @@
-export { DropdownMenu } from "./DropdownMenu.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { DropdownMenu as DropdownMenuBase } from "./DropdownMenu.js";
+export const DropdownMenu = withTheme(DropdownMenuBase, "DropdownMenu");
 export type {
   DropdownMenuActionItemConfig,
   DropdownMenuAlign,

@@ -8,7 +8,7 @@ import {
   type CSSProperties,
   type ReactNode
 } from "react";
-import { FloatingPortal } from "@floating-ui/react";
+
 import { themeToCssVariables } from "../../styles/css-variables.js";
 import { cn } from "../../utils/cn.js";
 import { Toast } from "./Toast.js";
@@ -23,6 +23,7 @@ import type {
   ToastProviderProps,
   ToastVariant
 } from "./Toast.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const TOAST_THEME_VARS = [
   "--dewix-color-background",
@@ -338,7 +339,7 @@ export function ToastProvider({
       <span ref={anchorRef} className="hidden" aria-hidden="true" />
       {children}
       {visibleToasts.length > 0 && (
-        <FloatingPortal root={portalContainer}>
+        <ThemedPortal root={portalContainer}>
           <div
             data-toast-viewport="true"
             data-position={position}
@@ -404,7 +405,7 @@ export function ToastProvider({
               );
             })}
           </div>
-        </FloatingPortal>
+        </ThemedPortal>
       )}
     </ToastContext.Provider>
   );

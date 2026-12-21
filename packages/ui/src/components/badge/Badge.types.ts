@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { BadgeStyleProps } from "../../styles/styling.types.js";
 
@@ -26,6 +27,8 @@ export type BadgeRadius = "sm" | "md" | "lg" | "full";
 export interface BadgeProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, "color">,
     BadgeStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Visual variant. Defaults to `"soft"`. */
   variant?: BadgeVariant;
   /** Semantic color scheme. Overrides `status` mapping if both are supplied. */

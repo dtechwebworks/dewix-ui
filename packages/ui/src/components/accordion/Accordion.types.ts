@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   ButtonHTMLAttributes,
   CSSProperties,
@@ -47,6 +48,8 @@ export interface AccordionItemConfig {
 }
 
 export interface AccordionBaseProps extends DisclosureStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Declarative items array for the simple API. */
   items?: AccordionItemConfig[];
   /** Compound children (`Accordion.Item`). */

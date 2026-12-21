@@ -4,7 +4,6 @@ import {
   flip,
   FloatingArrow,
   FloatingFocusManager,
-  FloatingPortal,
   offset as offsetMiddleware,
   safePolygon,
   shift,
@@ -54,6 +53,7 @@ import type {
   PopoverTriggerMode,
   PopoverVariant
 } from "./Popover.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 interface PopoverTriggerProps {
   children: ReactElement;
@@ -238,7 +238,7 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       !modal && (triggerMode === "hover" || triggerMode === "focus") ? -1 : 0;
 
     return (
-      <FloatingPortal>
+      <ThemedPortal>
         <FloatingFocusManager
           context={context}
           modal={modal}
@@ -283,7 +283,7 @@ const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
             )}
           </div>
         </FloatingFocusManager>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );

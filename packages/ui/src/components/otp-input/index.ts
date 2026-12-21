@@ -1,4 +1,6 @@
-export { OTPInput } from "./OTPInput.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { OTPInput as OTPInputBase } from "./OTPInput.js";
+export const OTPInput = withTheme(OTPInputBase, "OTPInput");
 export type {
   OTPInputAlign,
   OTPInputProps,

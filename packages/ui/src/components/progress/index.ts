@@ -1,4 +1,6 @@
-export { Progress } from "./Progress.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Progress as ProgressBase } from "./Progress.js";
+export const Progress = withTheme(ProgressBase, "Progress");
 export type {
   ProgressAppearance,
   ProgressDescriptionPosition,

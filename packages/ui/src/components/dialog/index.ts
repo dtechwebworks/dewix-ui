@@ -1,4 +1,6 @@
-export { Dialog } from "./Dialog.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Dialog as DialogBase } from "./Dialog.js";
+export const Dialog = withTheme(DialogBase, "Dialog");
 export type {
   DialogAnimation,
   DialogBackdropAnimation,

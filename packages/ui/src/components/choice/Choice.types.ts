@@ -1,9 +1,12 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { ChangeEvent, CSSProperties } from "react";
 import type { SelectionControlStyleProps } from "../../styles/styling.types.js";
 
 export type ChoiceType = "checkbox" | "radio";
 
 interface ChoiceBaseProps extends SelectionControlStyleProps {
+  /** Theme for this component: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Visible label for the control. */
   label?: string;
   /** Supporting description text associated with the control. */

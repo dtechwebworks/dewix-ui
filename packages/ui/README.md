@@ -1,6 +1,6 @@
 # @dewix/ui
 
-React Web UI component library for the DEWIX design system. Works out of the box with `dewixTheme` — no Tailwind CSS installation, PostCSS config, or mandatory provider required.
+React Web UI component library for the DEWIX design system. Works out of the box with the default `dewixTheme` and supports optional `DewixThemeScope` and `DewixProvider` integration.
 
 ## Installation
 
@@ -10,7 +10,7 @@ npm install @dewix/ui
 
 ### Peer Dependencies
 
-`@dewix/ui` requires React and React DOM `^18.0.0 || ^19.0.0`:
+`@dewix/ui` requires React and React DOM `^18.0.0 || ^19.0.0` in your application:
 
 ```bash
 npm install react react-dom
@@ -24,65 +24,78 @@ Import the compiled stylesheet once at your application entry point:
 
 ```tsx
 import "@dewix/ui/styles.css";
-import { Button, Input, DewixThemeScope } from "@dewix/ui";
+import { Button, Input, Select, Dialog } from "@dewix/ui";
 
-export default function App() {
+export function App() {
   return (
-    <DewixThemeScope mode="light">
+    <div>
       <Input label="Email" placeholder="you@example.com" />
-      <Button className="bg-purple-600 text-white rounded-2xl px-8 hover:bg-purple-700">
-        Get Started
-      </Button>
-    </DewixThemeScope>
+      <Button variant="primary">Continue</Button>
+    </div>
   );
 }
 ```
 
-## Tailwind Independence
+## Theming
 
-`@dewix/ui/styles.css` ships with a built-in, zero-runtime, CSP-safe utility layer so consumers can pass common Tailwind-style utility classes through `className` **without installing or configuring Tailwind CSS**:
-
-- **Colors** (`bg-*`, `text-*`, `border-*`, plus `hover:` and `focus:` variants on borders): `white`, `black`, `transparent`, `current`, and standard palettes (`slate`, `gray`, `zinc`, `neutral`, `red`, `orange`, `amber`, `yellow`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `pink`, `rose`) at shades `50`–`950`.
-- **Spacing**: `p-*`, `px-*`, `py-*`, `pt-*`, `pr-*`, `pb-*`, `pl-*`, `m-*`, `mx-*`, `my-*`, `mt-*`, `mr-*`, `mb-*`, `ml-*`, `gap-*`, `gap-x-*`, `gap-y-*` (`0`–`24`).
-- **Radius, borders & shadows**: `rounded-*`, `border*`, `shadow-*`.
-- **Typography & layout**: `text-*`, `font-*`, `flex`, `grid`, `items-*`, `justify-*`, `w-*`, `h-*`, `opacity-*`, `cursor-*`, `transition-*`, `duration-*`.
-
-> **Honest limitation:** Arbitrary JIT values such as `bg-[#123456]` or `p-[13px]` are not dynamically generated at runtime. Use DEWIX's direct styling props (`background="#123456"`, `padding="13px"`), consumer `style`, or install Tailwind CSS in your app if you need unlimited arbitrary JIT syntax.
-
-## Theme Architecture (`DewixThemeScope`)
-
-All components work with the default `dewixTheme` without a provider. Use `DewixThemeScope` to switch modes or apply custom themes:
+Every component accepts a `theme` prop. Omit it to inherit the nearest scope (or the default `dewixTheme`).
 
 ```tsx
-// Light or dark mode
-<DewixThemeScope mode="dark">
-  <Dashboard />
-</DewixThemeScope>
+import { darkTheme } from "@dewix/theme";
+import { Button, Select } from "@dewix/ui";
 
-// Controlled external state (updates CSS variables in place without remounting)
-const [mode, setMode] = useState<"light" | "dark">("light");
-<DewixThemeScope mode={mode}>
-  <Button onClick={() => setMode(mode === "light" ? "dark" : "light")}>
-    Toggle Theme
-  </Button>
-</DewixThemeScope>
-
-// Custom theme
-<DewixThemeScope theme={customTheme}>
-  <Dashboard />
-</DewixThemeScope>
+<Button theme="dark">Dark button</Button>
+<Button theme={darkTheme}>Same, with a theme object</Button>
+<Select theme="system" label="Plan" options={plans} />   {/* follows the OS */}
 ```
 
-### Theme Precedence
+`theme` accepts:
 
-1. Explicit `theme` prop (`DewixThemeSource`).
-2. Explicit `mode` prop (`"light"` → `lightTheme`, `"dark"` → `darkTheme`).
-3. Explicit `manager` prop (`react-dewix` `useTheme(manager)`).
-4. Nearest `DewixProvider` theme (when mounted).
-5. Nearest parent `DewixThemeScope` (nested scopes).
-6. Default `dewixTheme`.
+| Value | Meaning |
+|---|---|
+| `"light"` · `"dark"` · `"dewix"` | Built-in themes |
+| any name passed to `registerTheme(theme)` | Your own named theme |
+| `"system"` | Light or dark following `prefers-color-scheme`, live |
+| a theme object | `@dewix/theme` `Theme`, `dewixjs` `ThemeDefinition`, or `react-dewix` `ThemeSnapshot` |
+
+The theme also applies to everything the component renders in a portal (menus, dialogs, tooltips, pickers). With no `theme`, no extra element is rendered; with one, the component is wrapped in a layout-neutral (`display: contents`) scope.
+
+### Custom themes
+
+```tsx
+import { createTheme, registerTheme } from "@dewix/theme";
+
+registerTheme(createTheme({ name: "midnight", mode: "dark", colors: { primary: "#a78bfa" } }));
+
+<Button theme="midnight">Midnight</Button>
+```
+
+### App-wide light / dark / system
+
+```tsx
+import { ColorModeProvider, useColorMode, Button } from "@dewix/ui";
+
+<ColorModeProvider defaultMode="system" storageKey="color-mode" syncDocument>
+  <App />
+</ColorModeProvider>
+
+function ThemeToggle() {
+  const { mode, resolvedMode, setMode, toggle } = useColorMode();
+  return <Button onClick={toggle}>{resolvedMode}</Button>;
+}
+```
+
+`ColorModeProvider` props: `mode`, `defaultMode`, `onModeChange`, `lightTheme`, `darkTheme`, `storageKey`, `syncDocument` (also sets `class="dark"`, `data-dewix-mode` and `color-scheme` on `<html>`), plus any `DewixThemeScope` prop.
+
+### Scopes
+
+`<DewixThemeScope theme={...}>` themes a whole subtree and accepts the same `theme` values, or a `manager` (`dewixjs` `ThemeManager`). It sets `color-scheme`, a background and a text color as low-priority base styles, so a `className` such as `bg-transparent` still wins. CSS-only dark mode also works: put `class="dark"`, `data-dewix-theme="dark"` or `data-dewix-mode="dark"` on `<html>`.
+
+### Style props
+
+Components support direct styling props (`color`, `background`, `borderColor`, `radius`, `padding`, `width`, `shadow`, …) with `style` taking final precedence. Theme tokens are CSS variables: `var(--dewix-color-primary)`, `var(--dewix-radius-md)`, …
 
 ## Exports
 
-- `@dewix/ui`: All components, `DewixThemeScope`, `toDewixThemeDefinition`, `themeToCssVariables`, `extractStyleProps`, `resolveStyleProps`, `cn`, and TypeScript types.
-- `@dewix/ui/styles.css`: Compiled DEWIX stylesheet with built-in consumer utility classes.
+- `@dewix/ui`: All components, `DewixThemeScope`, `ColorModeProvider`, `useColorMode`, `withTheme`, `ThemedPortal`, `usePrefersDark`, `toDewixThemeDefinition`, `themeToCssVariables`, `extractStyleProps`, `resolveStyleProps`, `cn`, and TypeScript types.
+- `@dewix/ui/styles.css`: Compiled DEWIX stylesheet.

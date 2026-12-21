@@ -1,8 +1,7 @@
-@import "tailwindcss/theme";
-@import "tailwindcss/utilities";
-@import "./consumer-utilities.css";
+@import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --dewix-color-primary: #000000;
   --dewix-color-primary-foreground: #ffffff;
   --dewix-color-secondary: #0f172b;
@@ -15,6 +14,10 @@
   --dewix-color-text-muted: #475569;
   --dewix-color-border: #e2e8f0;
   --dewix-color-error: #dc2626;
+  --dewix-color-danger: var(--dewix-color-error);
+  --dewix-color-surface-hover: color-mix(in srgb, var(--dewix-color-text) 8%, var(--dewix-color-surface));
+  --dewix-shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --dewix-shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.25);
   --dewix-color-danger-foreground: #ffffff;
   --dewix-color-warning: #d97706;
   --dewix-color-success: #16a34a;
@@ -62,6 +65,7 @@
 }
 
 [data-dewix-theme="light"] {
+  color-scheme: light;
   --dewix-color-primary: #2563eb;
   --dewix-color-primary-foreground: #ffffff;
   --dewix-color-secondary: #475569;
@@ -74,6 +78,10 @@
   --dewix-color-text-muted: #64748b;
   --dewix-color-border: #e2e8f0;
   --dewix-color-error: #dc2626;
+  --dewix-color-danger: var(--dewix-color-error);
+  --dewix-color-surface-hover: color-mix(in srgb, var(--dewix-color-text) 8%, var(--dewix-color-surface));
+  --dewix-shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --dewix-shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.25);
   --dewix-color-danger-foreground: #ffffff;
   --dewix-color-warning: #d97706;
   --dewix-color-success: #16a34a;
@@ -81,7 +89,9 @@
 }
 
 [data-dewix-theme="dark"],
+[data-dewix-mode="dark"],
 .dark {
+  color-scheme: dark;
   --dewix-color-primary: #3b82f6;
   --dewix-color-primary-foreground: #ffffff;
   --dewix-color-secondary: #94a3b8;
@@ -94,6 +104,10 @@
   --dewix-color-text-muted: #94a3b8;
   --dewix-color-border: #334155;
   --dewix-color-error: #ef4444;
+  --dewix-color-danger: var(--dewix-color-error);
+  --dewix-color-surface-hover: color-mix(in srgb, var(--dewix-color-text) 8%, var(--dewix-color-surface));
+  --dewix-shadow-xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --dewix-shadow-xl: 0px 20px 25px -5px rgba(0, 0, 0, 0.25);
   --dewix-color-danger-foreground: #ffffff;
   --dewix-color-warning: #f59e0b;
   --dewix-color-success: #22c55e;
@@ -104,7 +118,22 @@
   --dewix-shadow-lg: 0px 10px 15px -3px rgba(0, 0, 0, 0.45);
 }
 
-@theme {
+/*
+ * `inline` is required. Without it Tailwind emits `--color-primary: var(--dewix-color-primary)`
+ * on :root, and custom properties are resolved where they are declared - so a dark
+ * scope/subtree that overrides --dewix-* never reaches `bg-primary`, `text-text`, etc.
+ * With `inline`, utilities compile to `var(--dewix-color-primary)` directly and resolve
+ * against the nearest themed ancestor.
+ */
+@layer base {
+  [data-dewix-theme][data-dewix-mode],
+  .dark {
+    background-color: var(--dewix-color-background);
+    color: var(--dewix-color-text);
+  }
+}
+
+@theme inline {
   --color-primary: var(--dewix-color-primary);
   --color-primary-foreground: var(--dewix-color-primary-foreground);
   --color-secondary: var(--dewix-color-secondary);

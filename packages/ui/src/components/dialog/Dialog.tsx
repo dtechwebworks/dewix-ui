@@ -2,7 +2,6 @@ import {
   FloatingFocusManager,
   FloatingNode,
   FloatingOverlay,
-  FloatingPortal,
   FloatingTree,
   useClick,
   useDismiss,
@@ -73,6 +72,7 @@ import type {
   DialogTitleProps,
   DialogTriggerProps
 } from "./Dialog.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 type DialogPhase = "unmounted" | "entering" | "entered" | "exiting";
 
@@ -422,7 +422,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
     };
 
     return (
-      <FloatingPortal root={portalContainer}>
+      <ThemedPortal root={portalContainer}>
         <FloatingOverlay
           lockScroll
           data-state={phase}
@@ -503,7 +503,7 @@ const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
             </div>
           </FloatingFocusManager>
         </FloatingOverlay>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );

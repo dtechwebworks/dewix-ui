@@ -2,8 +2,6 @@ import { createTheme, darkTheme, dewixTheme, lightTheme } from "@dewix/theme";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { createDewix, createThemeManager } from "dewixjs";
 import { DewixProvider } from "react-dewix";
-import { useState } from "react";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Button } from "../components/button/Button.js";
 import { Input } from "../components/input/Input.js";
@@ -157,66 +155,5 @@ describe("DewixThemeScope and themeToCssVariables", () => {
     const scope = screen.getByTestId("fallback-scope");
     expect(scope.getAttribute("data-dewix-theme")).toBe("dewix");
     expect(scope.style.getPropertyValue("--dewix-color-primary")).toBe("#000000");
-  });
-
-  it("supports mode='light'/'dark', external state toggle without remount, precedence, nested scopes, and SSR", () => {
-    const custom = createTheme({ name: "violet", colors: { primary: "#7c3aed" } });
-    let mounts = 0;
-    function CounterChild() {
-      const [n] = useState(() => {
-        mounts += 1;
-        return mounts;
-      });
-      return <span data-testid="mount-count">{n}</span>;
-    }
-
-    function ControlledApp() {
-      const [mode, setMode] = useState<"light" | "dark">("light");
-      return (
-        <DewixThemeScope data-testid="mode-scope" mode={mode}>
-          <CounterChild />
-          <DewixThemeScope data-testid="nested-inherit">
-            <span>Inherited</span>
-          </DewixThemeScope>
-          <DewixThemeScope data-testid="nested-override" mode="dark" theme={custom}>
-            <span>Custom wins over mode</span>
-          </DewixThemeScope>
-          <Button onClick={() => setMode((m) => (m === "light" ? "dark" : "light"))}>
-            Toggle
-          </Button>
-        </DewixThemeScope>
-      );
-    }
-
-    render(<ControlledApp />);
-    const scope = screen.getByTestId("mode-scope");
-    const inherited = screen.getByTestId("nested-inherit");
-    const overridden = screen.getByTestId("nested-override");
-
-    expect(scope.getAttribute("data-dewix-mode")).toBe("light");
-    expect(scope.style.getPropertyValue("--dewix-color-primary")).toBe("#2563eb");
-    expect(scope.className).not.toContain("dark");
-    expect(inherited.getAttribute("data-dewix-mode")).toBe("light");
-    expect(overridden.getAttribute("data-dewix-theme")).toBe("violet");
-    expect(overridden.style.getPropertyValue("--dewix-color-primary")).toBe("#7c3aed");
-
-    act(() => {
-      screen.getByRole("button", { name: "Toggle" }).click();
-    });
-
-    expect(scope.getAttribute("data-dewix-mode")).toBe("dark");
-    expect(scope.style.getPropertyValue("--dewix-color-primary")).toBe("#3b82f6");
-    expect(scope.className).toContain("dark");
-    expect(inherited.getAttribute("data-dewix-mode")).toBe("dark");
-    // Child was NOT remounted when toggling mode
-    expect(screen.getByTestId("mount-count").textContent).toBe("1");
-
-    const ssrHtml = renderToString(
-      <DewixThemeScope mode="dark">
-        <Button>SSR Dark</Button>
-      </DewixThemeScope>
-    );
-    expect(ssrHtml).toContain('data-dewix-mode="dark"');
-    expect(ssrHtml).toContain("SSR Dark");
   });
 });

@@ -1,4 +1,6 @@
-export { Drawer } from "./Drawer.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Drawer as DrawerBase } from "./Drawer.js";
+export const Drawer = withTheme(DrawerBase, "Drawer");
 export type {
   DrawerAnimation,
   DrawerBackdropAnimation,

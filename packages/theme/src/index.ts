@@ -12,3 +12,4 @@ export * from "./shadows/index.js";
 export * from "./breakpoints/index.js";
 export * from "./z-index/index.js";
 export * from "./themes/index.js";
+export * from "./registry/index.js";

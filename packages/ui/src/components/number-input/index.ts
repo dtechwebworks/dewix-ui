@@ -1,4 +1,6 @@
-export { NumberInput } from "./NumberInput.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { NumberInput as NumberInputBase } from "./NumberInput.js";
+export const NumberInput = withTheme(NumberInputBase, "NumberInput");
 export type {
   NumberInputControlsPlacement,
   NumberInputProps,

@@ -1,4 +1,6 @@
-export { ContextMenu } from "./ContextMenu.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { ContextMenu as ContextMenuBase } from "./ContextMenu.js";
+export const ContextMenu = withTheme(ContextMenuBase, "ContextMenu");
 export type {
   ContextMenuActionItemConfig,
   ContextMenuCheckboxItemConfig,

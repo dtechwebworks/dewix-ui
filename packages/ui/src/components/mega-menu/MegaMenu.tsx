@@ -2,7 +2,6 @@ import {
   autoUpdate,
   flip,
   FloatingFocusManager,
-  FloatingPortal,
   offset as offsetMiddleware,
   safePolygon,
   shift,
@@ -65,6 +64,7 @@ import type {
   MegaMenuTriggerMode,
   MegaMenuVariant
 } from "./MegaMenu.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 interface MegaMenuTriggerProps {
   children: ReactElement;
@@ -334,7 +334,7 @@ const MegaMenuContent = forwardRef<HTMLDivElement, MegaMenuContentProps>(
         : { minWidth: "min(92vw, 480px)", maxWidth: "min(94vw, 960px)" };
 
     return (
-      <FloatingPortal>
+      <ThemedPortal>
         <FloatingFocusManager
           context={context}
           modal={false}
@@ -371,7 +371,7 @@ const MegaMenuContent = forwardRef<HTMLDivElement, MegaMenuContentProps>(
             <nav aria-label={ariaLabel ?? "Mega menu"}>{children}</nav>
           </div>
         </FloatingFocusManager>
-      </FloatingPortal>
+      </ThemedPortal>
     );
   }
 );

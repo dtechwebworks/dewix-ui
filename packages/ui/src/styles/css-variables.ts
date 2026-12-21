@@ -19,6 +19,20 @@ function formatShadowCss(shadow: ThemeShadow): string {
 }
 
 /**
+ * Variables components rely on that are derived from the base palette. They are emitted
+ * for every theme so hover surfaces, `danger` text and extra shadow steps always follow
+ * the active theme (including dark) instead of falling back to light-only defaults.
+ * `color-mix` resolves on the same element that defines `--dewix-color-text`/`-surface`.
+ */
+const DERIVED_VARIABLES: Record<string, string> = {
+  "--dewix-color-danger": "var(--dewix-color-error)",
+  "--dewix-color-surface-hover":
+    "color-mix(in srgb, var(--dewix-color-text) 8%, var(--dewix-color-surface))",
+  "--dewix-shadow-xs": "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
+  "--dewix-shadow-xl": "0px 20px 25px -5px rgba(0, 0, 0, 0.25)"
+};
+
+/**
  * Generates semantic `--dewix-*` CSS custom properties from a `@dewix/theme` `Theme`,
  * a `dewixjs` `ThemeDefinition`, or a `react-dewix` `ThemeSnapshot`.
  */
@@ -27,6 +41,7 @@ export function themeToCssVariables(
 ): Record<string, string> {
   if (isPlatformTheme(source)) {
     return {
+      ...DERIVED_VARIABLES,
       "--dewix-color-primary": source.colors.primary,
       "--dewix-color-primary-foreground": source.colors.primaryForeground,
       "--dewix-color-secondary": source.colors.secondary,
@@ -91,6 +106,7 @@ export function themeToCssVariables(
   const tokens = source.tokens;
 
   return {
+    ...DERIVED_VARIABLES,
     "--dewix-color-primary": tokens.colors.primary,
     "--dewix-color-primary-foreground": tokens.colors.primaryForeground,
     "--dewix-color-secondary": tokens.colors.secondary,

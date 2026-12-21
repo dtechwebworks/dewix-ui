@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -63,6 +64,8 @@ export type CommandPaletteItem =
 export interface CommandPaletteProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "onSelect">,
     CommandPaletteStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Controlled open visibility. */
   open?: boolean;
   /** Uncontrolled initial open visibility. Defaults to `false`. */

@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   CSSProperties,
   HTMLAttributes,
@@ -123,6 +124,8 @@ export interface MegaMenuFooterAction {
 export interface MegaMenuProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "title" | "content">,
     MegaMenuStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Compound children (`MegaMenu.Trigger` / `MegaMenu.Content`) or custom panel content when `trigger` element is provided. */
   children?: ReactNode;
   /** Trigger element or activation mode (`"hover" | "click" | "focus" | "manual"`). */

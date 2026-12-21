@@ -1,4 +1,6 @@
-export { Autocomplete } from "./Autocomplete.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Autocomplete as AutocompleteBase } from "./Autocomplete.js";
+export const Autocomplete = withTheme(AutocompleteBase, "Autocomplete");
 export type {
   AutocompleteAlign,
   AutocompleteMatchMode,

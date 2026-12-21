@@ -53,3 +53,44 @@ describe("@dewix/theme", () => {
     expect(dewixTheme.spacing.md).toBe(16);
   });
 });
+
+import {
+  createDarkTheme,
+  createLightTheme,
+  getTheme,
+  hasTheme,
+  isDarkTheme,
+  listThemes,
+  oppositeMode,
+  registerTheme,
+  unregisterTheme
+} from "../src/index.js";
+
+describe("theme registry", () => {
+  it("resolves built-in themes by name", () => {
+    expect(getTheme("dark")).toBe(darkTheme);
+    expect(getTheme("light")).toBe(lightTheme);
+    expect(getTheme("dewix")).toBe(dewixTheme);
+    expect(getTheme("nope")).toBeUndefined();
+    expect(listThemes()).toEqual(expect.arrayContaining(["dewix", "light", "dark"]));
+  });
+
+  it("registers and unregisters custom themes but protects built-ins", () => {
+    const brand = createTheme({ name: "brand", mode: "dark", colors: { primary: "#f43f5e" } });
+    registerTheme(brand);
+    expect(hasTheme("brand")).toBe(true);
+    expect(getTheme("brand")).toBe(brand);
+    expect(unregisterTheme("brand")).toBe(true);
+    expect(getTheme("brand")).toBeUndefined();
+    expect(unregisterTheme("dark")).toBe(false);
+    expect(getTheme("dark")).toBe(darkTheme);
+  });
+
+  it("creates light/dark themes and mode helpers", () => {
+    expect(createDarkTheme({ colors: { primary: "#111111" } }).mode).toBe("dark");
+    expect(createLightTheme().mode).toBe("light");
+    expect(isDarkTheme(darkTheme)).toBe(true);
+    expect(isDarkTheme(lightTheme)).toBe(false);
+    expect(oppositeMode("dark")).toBe("light");
+  });
+});

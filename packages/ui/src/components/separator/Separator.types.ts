@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import type { DewixStyleProps } from "../../styles/styling.types.js";
 
@@ -29,6 +30,8 @@ export type SeparatorStyleProps = Pick<
 export interface SeparatorProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color">,
     SeparatorStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Axis orientation of the separator. Defaults to `"horizontal"`. */
   orientation?: SeparatorOrientation;
   /** Line style variant. Defaults to `"solid"`. */

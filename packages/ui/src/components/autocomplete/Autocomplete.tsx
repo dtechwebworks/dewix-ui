@@ -2,14 +2,13 @@ import {
   autoPlacement,
   autoUpdate,
   flip,
-  FloatingPortal,
   offset as floatingOffset,
   shift,
   size as floatingSize,
   useDismiss,
   useFloating,
   useInteractions,
-  type Placement,
+  type Placement
 } from "@floating-ui/react";
 import {
   forwardRef,
@@ -52,6 +51,7 @@ import type {
   AutocompleteProps,
   AutocompleteSuggestionItem,
 } from "./Autocomplete.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const PORTAL_THEME_VARS = [
   "--dewix-color-background",
@@ -688,7 +688,7 @@ export const Autocomplete = forwardRef<HTMLDivElement, AutocompleteProps>(
         </div>
 
         {shouldRenderDropdown && (
-          <FloatingPortal>
+          <ThemedPortal>
             <div
               ref={refs.setFloating}
               id={listboxId}
@@ -786,7 +786,7 @@ export const Autocomplete = forwardRef<HTMLDivElement, AutocompleteProps>(
                 })
               )}
             </div>
-          </FloatingPortal>
+          </ThemedPortal>
         )}
 
         {name && <input type="hidden" name={name} value={currentValue} />}

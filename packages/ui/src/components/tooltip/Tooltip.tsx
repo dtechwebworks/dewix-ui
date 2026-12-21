@@ -3,7 +3,6 @@ import {
   autoUpdate,
   flip,
   FloatingArrow,
-  FloatingPortal,
   offset as offsetMiddleware,
   safePolygon,
   shift,
@@ -42,6 +41,7 @@ import type {
   TooltipProps,
   TooltipVariant
 } from "./Tooltip.types.js";
+import { ThemedPortal } from "../../theme/ThemedPortal.js";
 
 const TOOLTIP_THEME_VARS = [
   "--dewix-color-surface",
@@ -241,7 +241,7 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
     <>
       {cloneElement(children, referenceProps)}
       {isOpen && (
-        <FloatingPortal>
+        <ThemedPortal>
           <div
             ref={refs.setFloating}
             data-placement={actualPlacement}
@@ -276,7 +276,7 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
               />
             )}
           </div>
-        </FloatingPortal>
+        </ThemedPortal>
       )}
     </>
   );

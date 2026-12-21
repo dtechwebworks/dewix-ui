@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type { CSSProperties, ReactNode, SyntheticEvent } from "react";
 import type { FieldStyleProps } from "../../styles/styling.types.js";
 
@@ -44,6 +45,8 @@ export interface SelectOptionRenderState {
 }
 
 export interface SelectBaseProps extends FieldStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Flat options or grouped option sections. */
   options: SelectOptionItem[];
   /** Visual appearance of the trigger (`outline`, `filled`, `soft`, `minimal`). Defaults to `"outline"`. */

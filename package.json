@@ -7,7 +7,9 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "release": "pnpm -r build && pnpm -r --filter \"./packages/*\" publish --access public --no-git-checks",
+    "release:dry": "pnpm -r --filter \"./packages/*\" publish --dry-run --no-git-checks"
   },
   "engines": {
     "node": ">=18.0.0"

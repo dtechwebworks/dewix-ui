@@ -1,4 +1,6 @@
-export { Tooltip } from "./Tooltip.js";
+import { withTheme } from "../../theme/withTheme.js";
+import { Tooltip as TooltipBase } from "./Tooltip.js";
+export const Tooltip = withTheme(TooltipBase, "Tooltip");
 export type {
   TooltipAlign,
   TooltipPlacement,

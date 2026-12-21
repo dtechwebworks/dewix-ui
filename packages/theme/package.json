@@ -1,6 +1,6 @@
 {
   "name": "@dewix/theme",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Platform-independent theme definitions, scales, and utilities for DEWIX UI.",
   "license": "MIT",
   "publishConfig": {
@@ -30,10 +30,12 @@
     "LICENSE"
   ],
   "keywords": [
+    "dark-mode",
+    "design-system",
+    "design-tokens",
     "dewix",
     "theme",
-    "design-tokens",
-    "design-system",
+    "theming",
     "typescript"
   ],
   "author": "Dtech Webworks",
@@ -44,7 +46,8 @@
     "build": "tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build",
+    "prepack": "pnpm run build"
   },
   "devDependencies": {
     "tsup": "^9.0.0",

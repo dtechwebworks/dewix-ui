@@ -1,3 +1,4 @@
+import type { ThemeInput } from "../../theme/resolve.js";
 import type {
   CSSProperties,
   HTMLAttributes,
@@ -148,6 +149,8 @@ export interface MenuBarMenuConfig {
 export interface MenuBarProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "onSelect">,
     MenuBarStyleProps {
+  /** Theme for this component and its portaled overlays: a theme object, a registered name (`"light"`, `"dark"`, `"dewix"`), or `"system"`. Inherits the nearest scope when omitted. */
+  theme?: ThemeInput;
   /** Data-driven menu bar items. This is the sole API for defining menus and entries. */
   items: MenuBarMenuConfig[];
   /** Controlled open menu key (`menu.id` or stringified `menu.label` or index). */
