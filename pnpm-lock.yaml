@@ -8,14 +8,14 @@ importers:
 
   .: {}
 
-  apps/playground:
+  apps/react-playground:
     dependencies:
       '@dewix/theme':
         specifier: workspace:*
         version: link:../../packages/theme
       '@dewix/ui':
         specifier: workspace:*
-        version: link:../../packages/ui
+        version: link:../../packages/react
       dewixjs:
         specifier: ^0.2.0
         version: 0.2.0
@@ -45,23 +45,11 @@ importers:
         specifier: ^8.4.0
         version: 8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)
 
-  packages/theme:
-    devDependencies:
-      tsup:
-        specifier: ^9.0.0
-        version: 9.0.0(jiti@2.7.0)(postcss@8.5.34)(typescript@5.9.3)
-      typescript:
-        specifier: ^5.9.3
-        version: 5.9.3
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.8)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
-
-  packages/ui:
+  packages/react:
     dependencies:
       '@dewix/theme':
-        specifier: workspace:^
-        version: link:../theme
+        specifier: ^0.2.0
+        version: 0.2.0
       '@floating-ui/react':
         specifier: ^0.27.20
         version: 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -118,6 +106,18 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
 
+  packages/theme:
+    devDependencies:
+      tsup:
+        specifier: ^9.0.0
+        version: 9.0.0(jiti@2.7.0)(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.8)(jsdom@31.0.1)(vite@8.4.2(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0))
+
 packages:
 
   '@babel/code-frame@7.29.17':
@@ -131,6 +131,10 @@ packages:
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
+
+  '@dewix/theme@0.2.0':
+    resolution: {integrity: sha512-st3pdGwoHmoW3052cKS/ntUiiPyK/iw4K6qH+aXgsJE8R/+z8/bTMrZAWXc3F+59jw4A5bIRxq9AZhru7e2KSw==}
+    engines: {node: '>=18.0.0'}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -1428,6 +1432,8 @@ snapshots:
   '@babel/helper-validator-identifier@7.29.17': {}
 
   '@babel/runtime@7.29.17': {}
+
+  '@dewix/theme@0.2.0': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
