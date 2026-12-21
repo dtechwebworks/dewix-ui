@@ -8,3 +8,12 @@ coverage/
 .DS_Store
 .env
 .env.*
+# React Native
+apps/native-playground/ios/Pods/
+apps/native-playground/ios/build/
+apps/native-playground/vendor/
+apps/native-playground/android/build/
+apps/native-playground/android/app/build/
+apps/native-playground/android/.gradle/
+packages/native/dist/
+*.tgz
