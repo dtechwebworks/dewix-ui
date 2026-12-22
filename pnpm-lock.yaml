@@ -124,7 +124,7 @@ importers:
   packages/native:
     dependencies:
       '@dewix/theme':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../theme
     devDependencies:
       '@types/react':
