@@ -1,28 +1,59 @@
 {
   "name": "@dewix/native",
   "version": "0.1.0",
-  "private": false,
+  "description": "React Native UI components for the Dewix design system",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "react-native",
+    "ui",
+    "components",
+    "design-system",
+    "charts",
+    "dewix"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dtechwebworks/dewix-ui.git",
+    "directory": "packages/native"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "react-native": "./src/index.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "API.md"
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    }
+      "react-native": {
+        "types": "./dist/index.d.ts",
+        "default": "./src/index.ts"
+      },
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --external react --external react-native",
-    "typecheck": "tsc --noEmit"
+    "build": "tsup src/index.ts --format esm,cjs --dts --external react --external react-native --clean",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
   },
   "dependencies": {
-    "@dewix/theme": "workspace:*"
+    "@dewix/theme": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
